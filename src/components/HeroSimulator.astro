@@ -1,0 +1,404 @@
+---
+import {
+  Music,
+  Search,
+  FolderOpen,
+  ClipboardList,
+  Calendar,
+  SlidersHorizontal,
+  Play,
+  SkipBack,
+  SkipForward,
+  Wifi,
+  Bluetooth,
+  Moon,
+  Volume2,
+  Sun,
+  Pin,
+  FileText,
+  Terminal,
+  Folder,
+  Settings,
+} from 'lucide-astro';
+import type { TranslationContent } from '../i18n';
+
+interface Props {
+  t: TranslationContent;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden">
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.14),transparent_65%)]"
+  >
+  </div>
+
+  <div class="relative mx-auto max-w-6xl px-6">
+    <div class="mx-auto max-w-4xl text-center">
+      <h1
+        class="text-4xl font-extrabold tracking-[-0.03em] text-[#F5F7FA] leading-[1.04] sm:text-6xl lg:text-7xl"
+      >
+        {t.hero.headline}
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+        {t.hero.subheadline}
+      </p>
+      <div class="mt-8 flex justify-center">
+        <a
+          href="#download"
+          class="inline-flex items-center justify-center rounded-xl bg-[#38BDF8] px-6 py-3 text-sm font-semibold text-[#0B0E14] shadow-[0_0_32px_rgba(56,189,248,0.28)] transition-glass hover:bg-[#7DD3FC]"
+        >
+          {t.hero.primaryCta}
+        </a>
+      </div>
+    </div>
+
+    <!-- Interactive Windows 11 Desktop Simulator -->
+    <div class="mt-14">
+      <div
+        class="relative mx-auto overflow-hidden rounded-2xl border border-white/15 bg-[#0B0E14] shadow-[0_30px_90px_rgba(0,0,0,0.75)]"
+      >
+        <img
+          src="/wallpaper-desktop.jpg"
+          alt="Windows 11 dark abstract desktop backdrop"
+          class="h-[480px] w-full object-cover sm:h-[540px]"
+          loading="eager"
+        />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/45"></div>
+
+        <!-- Top Dynamic Island -->
+        <div class="absolute inset-x-0 top-5 flex flex-col items-center px-4">
+          <div
+            id="sim-island"
+            class="glass-pill w-full max-w-[600px] rounded-3xl p-4 transition-glass"
+          >
+            <!-- Collapsed Pill Header + Live Tab Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button
+                id="sim-collapse-btn"
+                type="button"
+                class="flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-semibold text-[#F5F7FA] transition-glass hover:bg-white/10 tabular-nums cursor-pointer"
+                title={t.simulator.collapsedLabel}
+              >
+                <span class="h-2 w-2 rounded-full bg-[#38BDF8]"></span>
+                <span id="sim-clock">21:28</span>
+              </button>
+
+              <div class="flex flex-wrap items-center gap-1" role="tablist">
+                <button
+                  type="button"
+                  role="tab"
+                  data-sim-tab="music"
+                  aria-selected="true"
+                  class="sim-tab-btn inline-flex items-center gap-1.5 rounded-full bg-[#38BDF8]/20 px-2.5 py-1 text-xs font-medium text-[#38BDF8] transition-glass cursor-pointer"
+                >
+                  <Music class="h-3.5 w-3.5" />
+                  <span class="hidden sm:inline">{t.simulator.tabs.music}</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  data-sim-tab="search"
+                  aria-selected="false"
+                  class="sim-tab-btn inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-[#94A3B8] hover:text-[#F5F7FA] transition-glass cursor-pointer"
+                >
+                  <Search class="h-3.5 w-3.5" />
+                  <span class="hidden sm:inline">{t.simulator.tabs.search}</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  data-sim-tab="shelf"
+                  aria-selected="false"
+                  class="sim-tab-btn inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-[#94A3B8] hover:text-[#F5F7FA] transition-glass cursor-pointer"
+                >
+                  <FolderOpen class="h-3.5 w-3.5" />
+                  <span class="hidden sm:inline">{t.simulator.tabs.shelf}</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  data-sim-tab="clipboard"
+                  aria-selected="false"
+                  class="sim-tab-btn inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-[#94A3B8] hover:text-[#F5F7FA] transition-glass cursor-pointer"
+                >
+                  <ClipboardList class="h-3.5 w-3.5" />
+                  <span class="hidden sm:inline">{t.simulator.tabs.clipboard}</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  data-sim-tab="calendar"
+                  aria-selected="false"
+                  class="sim-tab-btn inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-[#94A3B8] hover:text-[#F5F7FA] transition-glass cursor-pointer"
+                >
+                  <Calendar class="h-3.5 w-3.5" />
+                  <span class="hidden sm:inline">{t.simulator.tabs.calendar}</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  data-sim-tab="controls"
+                  aria-selected="false"
+                  class="sim-tab-btn inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-[#94A3B8] hover:text-[#F5F7FA] transition-glass cursor-pointer"
+                >
+                  <SlidersHorizontal class="h-3.5 w-3.5" />
+                  <span class="hidden sm:inline">{t.simulator.tabs.controls}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Expanded Tab Panels -->
+            <div id="sim-body" class="mt-3.5 border-t border-white/10 pt-3.5">
+              <!-- Music Panel -->
+              <div data-sim-panel="music" class="flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#38BDF8]/30 to-[#6366F1]/30 border border-white/15">
+                      <Music class="h-5 w-5 text-[#38BDF8]" />
+                    </div>
+                    <div class="min-w-0">
+                      <p class="truncate text-sm font-semibold text-[#F5F7FA]">{t.simulator.music.track}</p>
+                      <p class="truncate text-xs text-[#94A3B8]">{t.simulator.music.artist}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 text-[#F5F7FA]">
+                    <span class="rounded-lg p-1.5 hover:bg-white/10"><SkipBack class="h-4 w-4" /></span>
+                    <span class="rounded-full bg-[#38BDF8] p-2 text-[#0B0E14]"><Play class="h-4 w-4 fill-current" /></span>
+                    <span class="rounded-lg p-1.5 hover:bg-white/10"><SkipForward class="h-4 w-4" /></span>
+                  </div>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                    <div class="h-full w-3/5 rounded-full bg-[#38BDF8]"></div>
+                  </div>
+                  <p class="text-xs text-[#94A3B8]">{t.simulator.music.lyric}</p>
+                </div>
+              </div>
+
+              <!-- Search Panel -->
+              <div data-sim-panel="search" class="hidden space-y-3">
+                <div class="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-[#94A3B8]">
+                  <Search class="h-4 w-4 text-[#38BDF8]" />
+                  <span>{t.simulator.search.placeholder}</span>
+                </div>
+                <div>
+                  <p class="mb-1.5 text-xs font-medium text-[#94A3B8]">{t.simulator.search.recentLabel}</p>
+                  <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                    {
+                      t.simulator.search.items.map((item) => (
+                        <div class="rounded-lg bg-white/5 px-2.5 py-1.5 text-xs text-[#F5F7FA]">
+                          {item}
+                        </div>
+                      ))
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <!-- File Shelf Panel -->
+              <div data-sim-panel="shelf" class="hidden space-y-2.5">
+                <p class="text-xs text-[#94A3B8]">{t.simulator.shelf.hint}</p>
+                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {
+                    t.simulator.shelf.files.map((file) => (
+                      <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <FileText class="h-4 w-4 shrink-0 text-[#38BDF8]" />
+                          <span class="truncate text-xs font-medium text-[#F5F7FA]">{file.name}</span>
+                        </div>
+                        <span class="ml-2 shrink-0 text-xs text-[#94A3B8] tabular-nums">{file.size}</span>
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <!-- Clipboard Panel -->
+              <div data-sim-panel="clipboard" class="hidden space-y-2">
+                <div class="flex items-center justify-between text-xs text-[#94A3B8]">
+                  <span>{t.simulator.clipboard.title}</span>
+                  <span class="inline-flex items-center gap-1 text-[#38BDF8]">
+                    <Pin class="h-3 w-3" /> {t.simulator.clipboard.pinned}
+                  </span>
+                </div>
+                <div class="space-y-1.5">
+                  {
+                    t.simulator.clipboard.items.map((clip) => (
+                      <div class="truncate rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-[#F5F7FA]">
+                        {clip}
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <!-- Calendar Panel -->
+              <div data-sim-panel="calendar" class="hidden space-y-2.5">
+                <div class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs text-[#94A3B8]">
+                  {t.simulator.calendar.inputPlaceholder}
+                </div>
+                <div class="space-y-1.5">
+                  {
+                    t.simulator.calendar.events.map((ev) => (
+                      <div class="flex items-center justify-between rounded-lg bg-white/5 px-3 py-1.5 text-xs">
+                        <div class="flex items-center gap-2.5">
+                          <span class="font-semibold text-[#38BDF8] tabular-nums">{ev.time}</span>
+                          <span class="text-[#F5F7FA]">{ev.title}</span>
+                        </div>
+                        <span class="text-[#94A3B8]">{ev.source}</span>
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <!-- Quick Controls Panel -->
+              <div data-sim-panel="controls" class="hidden space-y-3">
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="flex items-center justify-center gap-1.5 rounded-xl bg-[#38BDF8]/20 border border-[#38BDF8]/40 py-2 text-xs font-medium text-[#38BDF8]">
+                    <Wifi class="h-3.5 w-3.5" />
+                    <span>{t.simulator.controls.wifi}</span>
+                  </div>
+                  <div class="flex items-center justify-center gap-1.5 rounded-xl bg-[#38BDF8]/20 border border-[#38BDF8]/40 py-2 text-xs font-medium text-[#38BDF8]">
+                    <Bluetooth class="h-3.5 w-3.5" />
+                    <span>{t.simulator.controls.bluetooth}</span>
+                  </div>
+                  <div class="flex items-center justify-center gap-1.5 rounded-xl bg-white/5 border border-white/10 py-2 text-xs font-medium text-[#94A3B8]">
+                    <Moon class="h-3.5 w-3.5" />
+                    <span>{t.simulator.controls.nightLight}</span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-xs text-[#94A3B8]">
+                  <div class="flex items-center gap-2">
+                    <Volume2 class="h-3.5 w-3.5 shrink-0" />
+                    <div class="h-1.5 w-full rounded-full bg-white/10">
+                      <div class="h-full w-3/4 rounded-full bg-[#F5F7FA]"></div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <Sun class="h-3.5 w-3.5 shrink-0" />
+                    <div class="h-1.5 w-full rounded-full bg-white/10">
+                      <div class="h-full w-4/5 rounded-full bg-[#38BDF8]"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Optional Glass Dock -->
+        <div
+          id="sim-dock-wrap"
+          class="absolute inset-x-0 bottom-5 flex justify-center px-4 transition-glass"
+        >
+          <div class="glass-pill flex items-center gap-3 rounded-2xl px-4 py-2.5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-[#38BDF8]">
+              <Folder class="h-4 w-4" />
+            </span>
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-[#F5F7FA]">
+              <Terminal class="h-4 w-4" />
+            </span>
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-[#F5F7FA]">
+              <Music class="h-4 w-4" />
+            </span>
+            <span class="h-6 w-px bg-white/15"></span>
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-[#94A3B8]">
+              <Settings class="h-4 w-4" />
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulator Controls Bar -->
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-[#94A3B8]">
+        <p>{t.simulator.hint}</p>
+        <button
+          id="sim-dock-toggle"
+          type="button"
+          data-on={t.simulator.dockToggleOn}
+          data-off={t.simulator.dockToggleOff}
+          class="cursor-pointer rounded-lg border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[#F5F7FA] transition-glass hover:border-[#38BDF8]/50"
+        >
+          {t.simulator.dockToggleOn}
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>('.sim-tab-btn');
+  const panels = document.querySelectorAll<HTMLElement>('[data-sim-panel]');
+  const simBody = document.getElementById('sim-body');
+  const collapseBtn = document.getElementById('sim-collapse-btn');
+  const dockToggle = document.getElementById('sim-dock-toggle');
+  const dockWrap = document.getElementById('sim-dock-wrap');
+  const clockEl = document.getElementById('sim-clock');
+
+  if (clockEl) {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    clockEl.textContent = `${hh}:${mm}`;
+  }
+
+  let isCollapsed = false;
+  let dockVisible = true;
+
+  function selectTab(tabName: string) {
+    if (isCollapsed && simBody) {
+      isCollapsed = false;
+      simBody.classList.remove('hidden');
+    }
+
+    tabBtns.forEach((btn) => {
+      const active = btn.dataset.simTab === tabName;
+      btn.setAttribute('aria-selected', String(active));
+      if (active) {
+        btn.classList.add('bg-[#38BDF8]/20', 'text-[#38BDF8]');
+        btn.classList.remove('text-[#94A3B8]');
+      } else {
+        btn.classList.remove('bg-[#38BDF8]/20', 'text-[#38BDF8]');
+        btn.classList.add('text-[#94A3B8]');
+      }
+    });
+
+    panels.forEach((panel) => {
+      if (panel.dataset.simPanel === tabName) {
+        panel.classList.remove('hidden');
+      } else {
+        panel.classList.add('hidden');
+      }
+    });
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.simTab;
+      if (name) selectTab(name);
+    });
+  });
+
+  if (collapseBtn && simBody) {
+    collapseBtn.addEventListener('click', () => {
+      isCollapsed = !isCollapsed;
+      simBody.classList.toggle('hidden', isCollapsed);
+    });
+  }
+
+  if (dockToggle && dockWrap) {
+    dockToggle.addEventListener('click', () => {
+      dockVisible = !dockVisible;
+      dockWrap.classList.toggle('opacity-0', !dockVisible);
+      dockWrap.classList.toggle('translate-y-4', !dockVisible);
+      dockWrap.classList.toggle('pointer-events-none', !dockVisible);
+      dockToggle.textContent = dockVisible
+        ? dockToggle.dataset.on ?? ''
+        : dockToggle.dataset.off ?? '';
+    });
+  }
+</script>

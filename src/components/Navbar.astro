@@ -1,0 +1,107 @@
+---
+import { Github, Globe } from 'lucide-astro';
+import { LOCALES, getLocaleInfo, type Locale, type TranslationContent } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  t: TranslationContent;
+}
+
+const { locale, t } = Astro.props;
+const currentLocale = getLocaleInfo(locale);
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 transition-glass border-b border-transparent"
+>
+  <nav
+    class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6"
+    aria-label="Primary"
+  >
+    <a
+      href={currentLocale.path}
+      class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-[#F5F7FA] whitespace-nowrap"
+    >
+      <span class="inline-flex h-6 w-10 items-center justify-center rounded-full border border-[#38BDF8]/45 bg-[#111827] px-1.5">
+        <span class="h-2 w-2 rounded-full bg-[#38BDF8]"></span>
+        <span class="ml-1 h-1.5 w-3 rounded-full bg-[#F5F7FA]/85"></span>
+      </span>
+      <span>PixelPerch</span>
+    </a>
+
+    <div class="hidden items-center gap-7 text-sm font-medium text-[#94A3B8] md:flex">
+      <a href="#features" class="transition-glass hover:text-[#F5F7FA] whitespace-nowrap">
+        {t.nav.features}
+      </a>
+      <a href="#dock" class="transition-glass hover:text-[#F5F7FA] whitespace-nowrap">
+        {t.nav.dock}
+      </a>
+      <a href="#privacy" class="transition-glass hover:text-[#F5F7FA] whitespace-nowrap">
+        {t.nav.privacy}
+      </a>
+      <a href="#download" class="transition-glass hover:text-[#F5F7FA] whitespace-nowrap">
+        {t.nav.download}
+      </a>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <label class="relative flex items-center gap-1.5 text-sm text-[#94A3B8]">
+        <Globe class="h-4 w-4 text-[#94A3B8] pointer-events-none" />
+        <span class="sr-only">{t.nav.languageLabel}</span>
+        <select
+          id="locale-switcher"
+          aria-label={t.nav.languageLabel}
+          class="cursor-pointer appearance-none rounded-lg border border-white/10 bg-[#111827]/80 py-1.5 pl-2 pr-6 text-sm font-medium text-[#F5F7FA] outline-none transition-glass hover:border-white/25 focus:border-[#38BDF8]"
+        >
+          {
+            LOCALES.map((loc) => (
+              <option value={loc.path} selected={loc.code === locale}>
+                {loc.label}
+              </option>
+            ))
+          }
+        </select>
+      </label>
+
+      <a
+        href="https://github.com/Rover1218/PixelPerch"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-[#94A3B8] transition-glass hover:text-[#F5F7FA] whitespace-nowrap"
+        aria-label={t.nav.github}
+      >
+        <Github class="h-4 w-4" />
+        <span class="hidden sm:inline">{t.nav.github}</span>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const switcher = document.getElementById('locale-switcher') as HTMLSelectElement | null;
+
+  function updateHeader() {
+    if (!header) return;
+    if (window.scrollY > 24) {
+      header.classList.add('bg-[#0B0E14]/80', 'backdrop-blur-xl', 'border-white/10');
+      header.classList.remove('border-transparent');
+    } else {
+      header.classList.remove('bg-[#0B0E14]/80', 'backdrop-blur-xl', 'border-white/10');
+      header.classList.add('border-transparent');
+    }
+  }
+
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+
+  if (switcher) {
+    switcher.addEventListener('change', (e) => {
+      const target = e.target as HTMLSelectElement;
+      if (target.value) {
+        window.location.href = target.value;
+      }
+    });
+  }
+</script>

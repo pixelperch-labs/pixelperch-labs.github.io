@@ -1,0 +1,55 @@
+---
+import { LOCALES, type Locale, type TranslationContent } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  t: TranslationContent;
+}
+
+const { locale, t } = Astro.props;
+---
+
+<footer class="border-t border-white/10 py-12">
+  <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 sm:flex-row sm:items-center sm:justify-between">
+    <div class="space-y-1 text-sm text-[#94A3B8]">
+      <p class="font-medium text-[#F5F7FA]">{t.footer.license}</p>
+      <p>{t.footer.credit}</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-5 text-sm text-[#94A3B8]">
+      <a
+        href="https://github.com/Rover1218/PixelPerch"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-glass hover:text-[#F5F7FA]"
+      >
+        {t.footer.repoLink}
+      </a>
+      <a
+        href="https://github.com/Rover1218/PixelPerch/releases"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-glass hover:text-[#F5F7FA]"
+      >
+        {t.footer.releasesLink}
+      </a>
+      <span class="text-white/20">|</span>
+      <div class="flex flex-wrap items-center gap-3">
+        {
+          LOCALES.map((loc) => (
+            <a
+              href={loc.path}
+              class={`transition-glass ${
+                loc.code === locale
+                  ? 'font-semibold text-[#38BDF8]'
+                  : 'text-[#94A3B8] hover:text-[#F5F7FA]'
+              }`}
+            >
+              {loc.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</footer>

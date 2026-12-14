@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #0b0e14;
+  --bg-surface: rgba(255, 255, 255, 0.045);
+  --bg-surface-strong: rgba(17, 24, 39, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-accent: rgba(56, 189, 248, 0.4);
+  --text-primary: #f5f7fa;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+}
+
+html {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family:
+    "Plus Jakarta Sans",
+    "Noto Sans TC",
+    "Noto Sans JP",
+    "Noto Sans KR",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-pill {
+  background: rgba(11, 14, 20, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.transition-glass {
+  transition-property: transform, opacity, background-color, border-color, color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .transition-glass {
+    transition-duration: 0.01ms;
+  }
+}

@@ -1,0 +1,56 @@
+---
+import {
+  Music,
+  Search,
+  FolderOpen,
+  ClipboardList,
+  Calendar,
+  Wrench,
+} from 'lucide-astro';
+import type { TranslationContent } from '../i18n';
+
+interface Props {
+  t: TranslationContent;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="features" class="border-t border-white/10 py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-bold tracking-[-0.02em] text-[#F5F7FA] sm:text-4xl">
+        {t.modules.heading}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-[#94A3B8]">
+        {t.modules.subheading}
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+      {
+        t.modules.items.map((item) => (
+          <article class="flex flex-col gap-3 border-t border-white/10 pt-6">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#38BDF8]/12 text-[#38BDF8]">
+                {item.id === 'music' && <Music class="h-5 w-5" />}
+                {item.id === 'search' && <Search class="h-5 w-5" />}
+                {item.id === 'shelf' && <FolderOpen class="h-5 w-5" />}
+                {item.id === 'clipboard' && <ClipboardList class="h-5 w-5" />}
+                {item.id === 'calendar' && <Calendar class="h-5 w-5" />}
+                {item.id === 'utilities' && <Wrench class="h-5 w-5" />}
+              </span>
+              {item.shortcut && (
+                <kbd class="rounded-md border border-white/15 bg-white/5 px-2 py-0.5 text-xs font-medium text-[#94A3B8] tabular-nums">
+                  {item.shortcut}
+                </kbd>
+              )}
+            </div>
+            <h3 class="text-lg font-semibold text-[#F5F7FA]">{item.title}</h3>
+            <p class="text-base leading-relaxed text-[#94A3B8]">{item.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

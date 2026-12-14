@@ -1,0 +1,65 @@
+---
+import { FileCode2, ShieldCheck } from 'lucide-astro';
+import type { TranslationContent } from '../i18n';
+
+interface Props {
+  t: TranslationContent;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="privacy" class="border-t border-white/10 py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-bold tracking-[-0.02em] text-[#F5F7FA] sm:text-4xl">
+        {t.privacy.heading}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-[#94A3B8]">
+        {t.privacy.subheading}
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {
+        t.privacy.metrics.map((metric) => (
+          <div class="glass-panel rounded-2xl p-6">
+            <p class="text-sm font-medium text-[#94A3B8]">{metric.label}</p>
+            <p class="mt-2 text-3xl font-extrabold tracking-tight text-[#38BDF8] tabular-nums">
+              {metric.value}
+            </p>
+            <p class="mt-2 text-sm text-[#94A3B8]">{metric.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 glass-panel rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-md">
+          <div class="flex items-center gap-2.5 text-[#38BDF8]">
+            <ShieldCheck class="h-5 w-5" />
+            <h3 class="text-lg font-semibold text-[#F5F7FA]">{t.privacy.filesTitle}</h3>
+          </div>
+          <p class="mt-2 text-base leading-relaxed text-[#94A3B8]">
+            {t.privacy.filesBody}
+          </p>
+        </div>
+
+        <div class="flex-1 space-y-3">
+          {
+            t.privacy.files.map((file) => (
+              <div class="flex flex-col gap-1 rounded-xl border border-white/10 bg-[#0B0E14]/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-center gap-2.5">
+                  <FileCode2 class="h-4 w-4 text-[#38BDF8]" />
+                  <code class="text-sm font-semibold text-[#F5F7FA]">{file.name}</code>
+                </div>
+                <span class="text-sm text-[#94A3B8]">{file.role}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
