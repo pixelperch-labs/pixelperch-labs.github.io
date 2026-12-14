@@ -4,8 +4,10 @@ import Navbar from './Navbar.astro';
 import HeroSimulator from './HeroSimulator.astro';
 import ModulesSection from './ModulesSection.astro';
 import DockShowcase from './DockShowcase.astro';
-import ArchitecturePrivacy from './ArchitecturePrivacy.astro';
+import UtilitiesSection from './UtilitiesSection.astro';
 import DownloadSection from './DownloadSection.astro';
+import ArchitecturePrivacy from './ArchitecturePrivacy.astro';
+import FaqSection from './FaqSection.astro';
 import Footer from './Footer.astro';
 import { getTranslation, type Locale } from '../i18n';
 
@@ -17,14 +19,16 @@ const { locale } = Astro.props;
 const t = getTranslation(locale);
 ---
 
-<BaseLayout locale={locale} title={t.meta.title} description={t.meta.description}>
+<BaseLayout locale={locale} t={t}>
   <Navbar locale={locale} t={t} />
   <main>
     <HeroSimulator t={t} />
     <ModulesSection t={t} />
     <DockShowcase t={t} />
-    <ArchitecturePrivacy t={t} />
+    <UtilitiesSection t={t} />
     <DownloadSection t={t} />
+    <ArchitecturePrivacy t={t} />
+    <FaqSection t={t} />
   </main>
   <Footer locale={locale} t={t} />
 </BaseLayout>

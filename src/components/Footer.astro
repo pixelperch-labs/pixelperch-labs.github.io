@@ -10,18 +10,27 @@ const { locale, t } = Astro.props;
 ---
 
 <footer class="border-t border-white/10 py-12">
-  <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 sm:flex-row sm:items-center sm:justify-between">
-    <div class="space-y-1 text-sm text-[#94A3B8]">
-      <p class="font-medium text-[#F5F7FA]">{t.footer.license}</p>
-      <p>{t.footer.credit}</p>
+  <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex items-start gap-3">
+      <img
+        src="/assets/pixelperch/logo.png"
+        alt="PixelPerch logo"
+        width="32"
+        height="32"
+        class="mt-0.5 h-8 w-8 rounded-lg"
+      />
+      <div class="space-y-1 text-sm text-[#B4ACC7]">
+        <p class="font-semibold text-[#F6F4FB]">{t.footer.license}</p>
+        <p>{t.footer.disclaimer}</p>
+      </div>
     </div>
 
-    <div class="flex flex-wrap items-center gap-5 text-sm text-[#94A3B8]">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#B4ACC7]">
       <a
         href="https://github.com/Rover1218/PixelPerch"
         target="_blank"
         rel="noopener noreferrer"
-        class="transition-glass hover:text-[#F5F7FA]"
+        class="transition-perch hover:text-[#F6F4FB]"
       >
         {t.footer.repoLink}
       </a>
@@ -29,9 +38,25 @@ const { locale, t } = Astro.props;
         href="https://github.com/Rover1218/PixelPerch/releases"
         target="_blank"
         rel="noopener noreferrer"
-        class="transition-glass hover:text-[#F5F7FA]"
+        class="transition-perch hover:text-[#F6F4FB]"
       >
         {t.footer.releasesLink}
+      </a>
+      <a
+        href="https://github.com/Rover1218/PixelPerch/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-perch hover:text-[#F6F4FB]"
+      >
+        {t.footer.issuesLink}
+      </a>
+      <a
+        href="https://apps.microsoft.com/detail/9P2959VB9726"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-perch hover:text-[#F6F4FB]"
+      >
+        {t.footer.storeLink}
       </a>
       <span class="text-white/20">|</span>
       <div class="flex flex-wrap items-center gap-3">
@@ -39,10 +64,10 @@ const { locale, t } = Astro.props;
           LOCALES.map((loc) => (
             <a
               href={loc.path}
-              class={`transition-glass ${
+              class={`transition-perch ${
                 loc.code === locale
-                  ? 'font-semibold text-[#38BDF8]'
-                  : 'text-[#94A3B8] hover:text-[#F5F7FA]'
+                  ? 'font-semibold text-[#24E5E5]'
+                  : 'text-[#B4ACC7] hover:text-[#F6F4FB]'
               }`}
             >
               {loc.label}

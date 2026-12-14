@@ -1,12 +1,4 @@
 ---
-import {
-  Music,
-  Search,
-  FolderOpen,
-  ClipboardList,
-  Calendar,
-  Wrench,
-} from 'lucide-astro';
 import type { TranslationContent } from '../i18n';
 
 interface Props {
@@ -14,43 +6,124 @@ interface Props {
 }
 
 const { t } = Astro.props;
+const defaultTab = t.island.tabs[0];
 ---
 
-<section id="features" class="border-t border-white/10 py-20 sm:py-28">
+<section id="island" class="border-t border-white/10 py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-6">
-    <div class="max-w-2xl">
-      <h2 class="text-3xl font-bold tracking-[-0.02em] text-[#F5F7FA] sm:text-4xl">
-        {t.modules.heading}
+    <div class="max-w-3xl">
+      <h2 class="text-3xl font-bold tracking-[-0.02em] text-[#F6F4FB] sm:text-4xl">
+        {t.island.heading}
       </h2>
-      <p class="mt-4 text-base leading-relaxed text-[#94A3B8]">
-        {t.modules.subheading}
+      <p class="mt-4 text-base leading-relaxed text-[#B4ACC7]">
+        {t.island.subheading}
       </p>
     </div>
 
-    <div class="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-      {
-        t.modules.items.map((item) => (
-          <article class="flex flex-col gap-3 border-t border-white/10 pt-6">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#38BDF8]/12 text-[#38BDF8]">
-                {item.id === 'music' && <Music class="h-5 w-5" />}
-                {item.id === 'search' && <Search class="h-5 w-5" />}
-                {item.id === 'shelf' && <FolderOpen class="h-5 w-5" />}
-                {item.id === 'clipboard' && <ClipboardList class="h-5 w-5" />}
-                {item.id === 'calendar' && <Calendar class="h-5 w-5" />}
-                {item.id === 'utilities' && <Wrench class="h-5 w-5" />}
-              </span>
-              {item.shortcut && (
-                <kbd class="rounded-md border border-white/15 bg-white/5 px-2 py-0.5 text-xs font-medium text-[#94A3B8] tabular-nums">
-                  {item.shortcut}
-                </kbd>
-              )}
+    <!-- Interactive 14-Tab Real Screenshot Explorer -->
+    <div class="mt-10">
+      <div
+        role="tablist"
+        aria-label={t.island.heading}
+        class="flex flex-wrap gap-2"
+      >
+        {
+          t.island.tabs.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              data-island-tab={tab.id}
+              data-title={tab.title}
+              data-desc={tab.description}
+              data-image={tab.image}
+              data-shortcut={tab.shortcut ?? ''}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              class={`island-tab-btn cursor-pointer rounded-xl px-3.5 py-2 text-sm font-medium transition-perch ${
+                idx === 0
+                  ? 'bg-[#24E5E5] text-[#0B0C10] font-semibold'
+                  : 'border border-white/10 bg-[#1C182B]/70 text-[#B4ACC7] hover:border-[#24E5E5]/45 hover:text-[#F6F4FB]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="mt-6 perch-notch overflow-hidden rounded-3xl p-5 sm:p-8">
+        <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <img
+              id="island-preview-img"
+              src={defaultTab.image}
+              alt={defaultTab.title}
+              class="w-full rounded-2xl border border-white/10 shadow-[0_18px_48px_rgba(0,0,0,0.45)]"
+            />
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <h3 id="island-preview-title" class="text-2xl font-bold text-[#F6F4FB]">
+                {defaultTab.title}
+              </h3>
+              <kbd
+                id="island-preview-shortcut"
+                class={`rounded-md border border-[#24E5E5]/40 bg-[#24E5E5]/10 px-2.5 py-1 text-xs font-semibold text-[#24E5E5] ${
+                  defaultTab.shortcut ? '' : 'hidden'
+                }`}
+              >
+                {defaultTab.shortcut ?? ''}
+              </kbd>
             </div>
-            <h3 class="text-lg font-semibold text-[#F5F7FA]">{item.title}</h3>
-            <p class="text-base leading-relaxed text-[#94A3B8]">{item.description}</p>
-          </article>
-        ))
-      }
+            <p id="island-preview-desc" class="text-base leading-relaxed text-[#B4ACC7]">
+              {defaultTab.description}
+            </p>
+            <p class="border-t border-white/10 pt-4 text-sm leading-relaxed text-[#B4ACC7]">
+              {t.island.extrasNote}
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.island-tab-btn');
+  const imgEl = document.getElementById('island-preview-img') as HTMLImageElement | null;
+  const titleEl = document.getElementById('island-preview-title');
+  const descEl = document.getElementById('island-preview-desc');
+  const shortcutEl = document.getElementById('island-preview-shortcut');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => {
+        const isCurrent = b === btn;
+        b.setAttribute('aria-selected', String(isCurrent));
+        if (isCurrent) {
+          b.className =
+            'island-tab-btn cursor-pointer rounded-xl px-3.5 py-2 text-sm font-semibold transition-perch bg-[#24E5E5] text-[#0B0C10]';
+        } else {
+          b.className =
+            'island-tab-btn cursor-pointer rounded-xl px-3.5 py-2 text-sm font-medium transition-perch border border-white/10 bg-[#1C182B]/70 text-[#B4ACC7] hover:border-[#24E5E5]/45 hover:text-[#F6F4FB]';
+        }
+      });
+
+      if (imgEl && btn.dataset.image) {
+        imgEl.src = btn.dataset.image;
+        imgEl.alt = btn.dataset.title ?? '';
+      }
+      if (titleEl && btn.dataset.title) {
+        titleEl.textContent = btn.dataset.title;
+      }
+      if (descEl && btn.dataset.desc) {
+        descEl.textContent = btn.dataset.desc;
+      }
+      if (shortcutEl) {
+        const sc = btn.dataset.shortcut ?? '';
+        shortcutEl.textContent = sc;
+        shortcutEl.classList.toggle('hidden', sc.length === 0);
+      }
+    });
+  });
+</script>

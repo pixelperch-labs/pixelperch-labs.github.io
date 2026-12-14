@@ -2,178 +2,297 @@ import type { TranslationContent } from './types';
 
 export const es: TranslationContent = {
   meta: {
-    title: 'PixelPerch | Dynamic Island y Glass Dock para Windows 11',
+    title: 'PixelPerch — Dynamic Island y Glass Dock gratis para Windows 11 (Rust, Código Abierto)',
     description:
-      'Dynamic Island de código abierto en Rust y dock translúcido opcional para Windows 11. Ligero, local y gratuito bajo licencia MIT.',
+      'Descarga PixelPerch para Windows 11: Dynamic Island de 2 MB en Rust con letras de música, búsqueda Alt+Space, accesos de IA, bandeja de archivos, conversor offline, portapapeles y dock de cristal opcional.',
   },
   nav: {
-    features: 'Funciones',
+    island: 'La Isla',
     dock: 'Glass Dock',
+    tools: 'Herramientas',
+    install: 'Instalar',
     privacy: 'Privacidad',
-    download: 'Descargar',
+    faq: 'FAQ',
     github: 'GitHub',
     languageLabel: 'Idioma',
   },
   hero: {
-    headline: 'Una Dynamic Island discreta para Windows 11.',
+    headline: 'Una Dynamic Island y un dock de cristal para Windows 11.',
     subheadline:
-      'Controles de música, búsqueda Alt+Space, bandeja de archivos, historial del portapapeles y un dock de cristal opcional en un binario Rust de 2 MB.',
-    primaryCta: 'Descargar para Windows 11',
+      'Un pequeño archivo de 2 MB escrito en Rust. Apunta a la píldora superior para abrir música, búsqueda Alt+Space, accesos a IA, bandeja de archivos, portapapeles y controles rápidos.',
+    downloadExe: 'Descargar PixelPerch-Setup.exe',
+    microsoftStore: 'Obtener en Microsoft Store',
+    githubRepo: 'Código en GitHub (MIT)',
+    filmCaption:
+      'Captura real de PixelPerch: la isla se abre con música, se escribe un recordatorio, se suelta un archivo en la bandeja y el cursor recorre el dock de cristal.',
+    closedCaption: 'Píldora cerrada en la parte superior central de Windows 11 mostrando hora y fecha.',
+    pillars: [
+      {
+        title: 'Ligero (~2 MB)',
+        body: 'Consume habitualmente entre 15 y 40 MB de memoria y casi nada de procesador. Rust nativo sin capas web.',
+      },
+      {
+        title: 'Privado por defecto',
+        body: 'Sin cuentas, sin anuncios y sin rastreo. Ajustes, notas y portapapeles se guardan en una sola carpeta local.',
+      },
+      {
+        title: 'Nunca estorba',
+        body: 'Se oculta automáticamente en juegos y vídeos a pantalla completa, y se reduce a una línea fina sobre ventanas maximizadas.',
+      },
+    ],
   },
-  simulator: {
-    hint: 'Haz clic en cualquier pestaña de la isla o alterna el Glass Dock inferior.',
-    collapsedLabel: 'Pasa el cursor o haz clic para expandir',
-    dockToggleOn: 'Glass Dock: Visible',
-    dockToggleOff: 'Glass Dock: Oculto',
-    tabs: {
-      music: 'Música',
-      search: 'Buscar',
-      shelf: 'Archivos',
-      clipboard: 'Portapapeles',
-      calendar: 'Calendario',
-      controls: 'Controles',
-    },
-    music: {
-      track: 'Midnight Telemetry',
-      artist: 'Kiasmos',
-      lyric: 'Pulso suave de sintetizador sobre el escritorio',
-    },
-    search: {
-      placeholder: 'Alt + Space para buscar apps, ajustes o archivos...',
-      recentLabel: 'Elementos recientes',
-      items: ['Configuración de pantalla', 'Terminal', 'config.toml', 'Calculadora: 24 * 60 = 1440'],
-    },
-    shelf: {
-      title: 'Bandeja temporal de archivos',
-      hint: 'Suelta archivos aquí, cambia de carpeta y arrástralos fuera cuando quieras.',
-      files: [
-        { name: 'design-spec-v2.pdf', size: '4.2 MB' },
-        { name: 'release-notes.md', size: '18 KB' },
-      ],
-    },
-    clipboard: {
-      title: 'Portapapeles local cifrado',
-      pinned: 'Fijado',
-      items: [
-        'winget install Rover1218.PixelPerch',
-        'https://github.com/Rover1218/PixelPerch',
-        'cargo build --release',
-      ],
-    },
-    calendar: {
-      title: 'Agenda y recordatorios',
-      inputPlaceholder: 'Escribe "llamar a mamá 6pm" para añadir un recordatorio',
-      events: [
-        { time: '14:30', title: 'Revisión de diseño', source: 'Google Calendar' },
-        { time: '18:00', title: 'Llamar a mamá', source: 'Recordatorio' },
-      ],
-    },
-    controls: {
-      wifi: 'Wi-Fi',
-      bluetooth: 'Bluetooth',
-      nightLight: 'Luz nocturna',
-      volume: 'Volumen',
-      brightness: 'Brillo',
-    },
-  },
-  modules: {
-    heading: 'Todo vive dentro de una píldora superior.',
+  island: {
+    heading: 'La isla: 14 pestañas modulares en una sola píldora superior.',
     subheading:
-      'Pasa el cursor sobre el reloj en la parte superior de la pantalla para abrir herramientas sin cambiar de ventana.',
-    items: [
+      'Apunta a la píldora para abrirla. Haz clic derecho en el icono de PixelPerch junto al reloj para abrir Ajustes y activar o desactivar cada pestaña.',
+    extrasNote:
+      'También incluye Todo con fechas naturales, avisos emergentes de volumen, brillo, micrófono y Bloq Mayús, y temas de color adaptados al fondo de pantalla.',
+    tabs: [
       {
         id: 'music',
-        title: 'Multimedia y letras sincronizadas',
+        label: 'Música',
+        title: 'Música y letras sincronizadas',
         description:
-          'Controla la reproducción, mueve la barra de progreso, ajusta el volumen y sigue letras sincronizadas para cualquier audio en tu PC.',
+          'Controla lo que suena en tu PC con barra de progreso ondulada, volumen y letras sincronizadas opcionales mediante LRCLIB.',
+        image: '/assets/pixelperch/music.png',
       },
       {
         id: 'search',
-        title: 'Búsqueda global al instante',
+        label: 'Buscar',
+        title: 'Búsqueda global',
         description:
-          'Abre aplicaciones, entra en ajustes de Windows, encuentra archivos, haz cálculos rápidos o recupera tus últimos 10 elementos.',
+          'Encuentra aplicaciones, ajustes de Windows y archivos locales al instante. Sin escribir nada, muestra los últimos 10 elementos abiertos.',
+        image: '/assets/pixelperch/search.png',
         shortcut: 'Alt + Space',
       },
       {
-        id: 'shelf',
-        title: 'Bandeja de archivos arrastrable',
+        id: 'ai',
+        label: 'IA',
+        title: 'Lanzador rápido de IA',
         description:
-          'Deja archivos en la isla mientras navegas entre carpetas o programas y vuelve a arrastrarlos cuando los necesites.',
-      },
-      {
-        id: 'clipboard',
-        title: 'Historial del portapapeles',
-        description:
-          'Busca, fija, pega o arrastra textos y elementos copiados anteriormente. Guardado de forma local y cifrada.',
+          'Abre ChatGPT, Claude, Gemini y otros asistentes en tu navegador a un clic desde la isla superior.',
+        image: '/assets/pixelperch/ai.png',
       },
       {
         id: 'calendar',
-        title: 'Calendario y texto natural',
+        label: 'Calendario',
+        title: 'Calendario y recordatorios',
         description:
-          'Conecta Google Calendar, Outlook o Todoist mediante enlaces privados, o escribe recordatorios simples como "llamar a mamá 6pm".',
+          'Consulta el mes, sincroniza Google Calendar, Outlook o Todoist con enlace secreto y escribe recordatorios en texto natural.',
+        image: '/assets/pixelperch/calendar.png',
       },
       {
-        id: 'utilities',
-        title: 'Utilidades diarias integradas',
+        id: 'notes',
+        label: 'Notas',
+        title: 'Notas rápidas',
         description:
-          'Incluye controles rápidos de Wi-Fi, Bluetooth, brillo y luz nocturna, además de conversor de archivos, temporizador Pomodoro, notas, clima y tiempo de uso.',
+          'Anota cualquier idea sin abrir otro programa. Cada nota se guarda automáticamente en tu equipo.',
+        image: '/assets/pixelperch/notes.png',
+      },
+      {
+        id: 'shelf',
+        label: 'Bandeja',
+        title: 'Bandeja de archivos arrastrable',
+        description:
+          'Suelta archivos en la isla, cambia de carpeta o aplicación y vuelve a arrastrarlos en modo Copiar o Mover.',
+        image: '/assets/pixelperch/shelf.png',
+      },
+      {
+        id: 'widgets',
+        label: 'Widgets',
+        title: 'Clima, discos y temporizador',
+        description:
+          'Consulta el clima con Open-Meteo, supervisa el espacio de tus unidades y utiliza el temporizador integrado.',
+        image: '/assets/pixelperch/widgets.png',
+      },
+      {
+        id: 'wallpapers',
+        label: 'Fondos',
+        title: 'Fondos curados y diarios',
+        description:
+          'Explora colecciones como Calm, Nature y Space adaptadas a tu pantalla, o activa Daily para estrenar fondo cada día.',
+        image: '/assets/pixelperch/wallpapers.png',
+      },
+      {
+        id: 'tools',
+        label: 'Herramientas',
+        title: 'Capturas y conversor offline',
+        description:
+          'Captura regiones o ventanas con Ctrl+Impr Pant y convierte imágenes, audio, vídeo, PDF y documentos sin conexión.',
+        image: '/assets/pixelperch/tools.png',
+        shortcut: 'Ctrl + PrtSc',
+      },
+      {
+        id: 'taskmgr',
+        label: 'Tareas',
+        title: 'Mini administrador de tareas',
+        description:
+          'Observa el estado de tu PC al instante y cierra aplicaciones bloqueadas con un clic.',
+        image: '/assets/pixelperch/taskmgr.png',
+      },
+      {
+        id: 'screentime',
+        label: 'Uso',
+        title: 'Tiempo de pantalla local',
+        description:
+          'Revisa cuánto tiempo usaste cada aplicación hoy y en los últimos 7 días. Los datos nunca salen de tu PC.',
+        image: '/assets/pixelperch/screentime.png',
+      },
+      {
+        id: 'clipboard',
+        label: 'Portapapeles',
+        title: 'Historial del portapapeles',
+        description:
+          'Guarda hasta 200 elementos copiados para pegar, fijar, buscar o arrastrar. Las copias de gestores de contraseñas se cifran.',
+        image: '/assets/pixelperch/clipboard.png',
+      },
+      {
+        id: 'notifications',
+        label: 'Avisos',
+        title: 'Centro de notificaciones',
+        description:
+          'Consulta y gestiona las mismas notificaciones del centro de Windows directamente en la isla.',
+        image: '/assets/pixelperch/notifications.png',
+      },
+      {
+        id: 'controls',
+        label: 'Controles',
+        title: 'Controles rápidos del sistema',
+        description:
+          'Ajusta volumen, brillo, redes Wi-Fi, dispositivos Bluetooth, modo avión, luz nocturna, accesibilidad y proyección.',
+        image: '/assets/pixelperch/controls.png',
       },
     ],
   },
   dock: {
-    heading: 'Un Glass Dock opcional que reemplaza la barra de tareas.',
+    heading: 'Un Glass Dock opcional que sustituye la barra de tareas.',
     subheading:
-      'Activa el dock translúcido en ajustes para ocultar la barra nativa de Windows 11 y mantener un escritorio limpio.',
-    points: [
-      {
-        title: 'Control modular de pestañas',
-        body: 'Activa solo las pestañas que usas y oculta el resto para una barra superior mínima.',
-      },
-      {
-        title: 'Fondos diarios y temas',
-        body: 'Combina superficies translúcidas con temas personalizados y renovación diaria de fondos.',
-      },
-      {
-        title: 'Ocultación automática en pantalla completa',
-        body: 'Desaparece automáticamente durante juegos, vídeos y presentaciones a pantalla completa.',
-      },
+      'Desactivado al inicio. Actívalo en Ajustes, Barra de tareas para sustituir la barra nativa de Windows 11 por un dock translúcido.',
+    caption: 'Glass Dock oficial de PixelPerch con apps fijadas, indicador activo, contador de avisos, batería, micrófono y reloj.',
+    features: [
+      'Aplicaciones fijadas, abiertas y vistas previas en vivo de cada ventana',
+      'Iconos de bandeja del sistema, batería, micrófono y reloj opcional',
+      'Contador de notificaciones sin leer sobre cada aplicación',
+      'Ubicación abajo, arriba, izquierda o derecha, en una o todas las pantallas',
+      'Anclado al borde como la isla o flotando libremente',
+      'Ocultación automática con ventanas maximizadas, reordenar arrastrando y soltar archivos sobre una app para abrirlos',
     ],
+    recoveryNote:
+      'Recuperación segura: haz clic derecho en el dock para devolver la barra de Windows en cualquier momento; si PixelPerch se detiene inesperadamente, la barra nativa regresa sola.',
+  },
+  utilities: {
+    heading: 'Conversor offline, vista previa con Espacio y atajos.',
+    subheading:
+      'Utilidades diarias integradas que se ejecutan en tu Windows 11 sin subir archivos a páginas externas.',
+    keysTitle: 'Atajos de teclado',
+    keys: [
+      { key: 'Alt + Space', action: 'Búsqueda global (Enter abre, Ctrl+Enter abre la carpeta, Esc cierra)' },
+      { key: 'Ctrl + Print Screen', action: 'Captura de región o ventana (Enter captura pantalla completa)' },
+      { key: 'Space en Explorador', action: 'Vista previa rápida de archivo (flechas cambian, Space/Esc cierra)' },
+      { key: 'Win + 1 a Win + 9', action: 'Abre o cambia a las aplicaciones del Glass Dock' },
+    ],
+    converterTitle: 'Conversor local de formatos',
+    converterNote:
+      'Arrastra archivos a "Convert" en la isla o selecciónalos en Herramientas. El archivo original nunca se sobrescribe. Todo ocurre en tu PC.',
+    converterFromHeader: 'Origen',
+    converterIntoHeader: 'Convierte a',
+    conversions: [
+      { from: 'Imágenes', into: 'PNG, JPG, TIFF, BMP o un único PDF combinado' },
+      { from: 'Audio', into: 'MP3, M4A, WAV, FLAC' },
+      { from: 'Vídeo', into: 'MP4, MP4 comprimido o solo audio' },
+      { from: 'PDF', into: 'Word, texto plano o imagen por cada página' },
+      { from: 'Word, RTF, ODT, Texto', into: 'PDF, Word, texto, RTF o imágenes' },
+      { from: 'Excel, ODS, CSV', into: 'PDF, Excel o CSV (un archivo por hoja)' },
+      { from: 'PowerPoint, ODP', into: 'PDF, PowerPoint o imágenes de diapositivas' },
+    ],
+    remindersTitle: 'Recordatorios en lenguaje natural',
+    remindersNote: 'Escribe qué y cuándo en Calendario; PixelPerch te muestra lo que entendió antes de pulsar Enter.',
+    reminders: [
+      { input: 'call mum 6pm', output: 'Hoy a las 18:00 (o en el día elegido)' },
+      { input: 'dentist tomorrow 9:30', output: 'Mañana a las 09:30' },
+      { input: 'report friday 10am', output: 'Próximo viernes a las 10:00' },
+      { input: 'tea in 5 min', output: 'Dentro de cinco minutos' },
+    ],
+  },
+  install: {
+    heading: 'Instala PixelPerch en Windows 11.',
+    subheading:
+      'Gratis y de código abierto bajo MIT. Elige uno de los dos métodos siguientes (solo se ejecuta una copia a la vez).',
+    storeTitle: 'Opción 1: Microsoft Store (Recomendado)',
+    storeBody:
+      'Abre PixelPerch en Microsoft Store y pulsa Obtener. Windows no muestra avisos de SmartScreen y las actualizaciones son automáticas.',
+    storeCta: 'Abrir en Microsoft Store',
+    exeTitle: 'Opción 2: Instalador de GitHub (PixelPerch-Setup.exe)',
+    exeSteps: [
+      'Descarga PixelPerch-Setup.exe desde GitHub Releases y ábrelo.',
+      'Si Windows muestra "Windows protegió tu PC" (binario open-source sin certificado de pago), pulsa Más información y luego Ejecutar de todas formas.',
+      'Elige carpeta y pulsa Instalar. Acepta una vez el permiso si deseas ver notificaciones de Windows en la isla.',
+      'Comprueba GitHub cada 10 minutos y muestra un botón Actualizar solo cuando tú decides instalar.',
+    ],
+    exeCta: 'Descargar PixelPerch-Setup.exe',
+    permissionTitle: '¿Para qué sirve ese único permiso?',
+    permissionBody:
+      'Windows solo permite leer notificaciones a apps empaquetadas. PixelPerch incluye un pequeño paquete firmado con un certificado local de un solo uso cuya clave se destruyó tras firmar. Al desinstalar se eliminan ambos.',
+    setupCaption: 'Ventana oficial del instalador de PixelPerch en Windows 11.',
   },
   privacy: {
-    heading: 'Velocidad nativa en Rust. Cero telemetría.',
+    heading: 'Red transparente y datos locales.',
     subheading:
-      'Construido sin capas web, cuentas de usuario ni rastreadores en segundo plano. Cada byte de tus notas y portapapeles se queda en tu disco.',
-    metrics: [
-      { label: 'Binario independiente', value: '~2 MB', detail: 'Descarga rápida y arranque inmediato' },
-      { label: 'Consumo de memoria', value: '15-40 MB', detail: 'Más ligero que una sola pestaña del navegador' },
-      { label: 'Rastreo y anuncios', value: '0', detail: 'Sin cuentas ni sincronización en la nube' },
+      'Cero cuentas, cero analíticas y cero subidas de archivos. Cada conexión externa responde únicamente a funciones que activas.',
+    onlineTitle: 'Qué se conecta a internet',
+    onlineHeaders: ['Servicio', 'Cuándo', 'Qué recibe'],
+    onlineRows: [
+      ['GitHub', 'Solo con Setup.exe, cada 10 min si está activo', 'Consulta de última versión'],
+      ['Open-Meteo', 'Pestaña Widgets al escribir una ciudad', 'Nombre de la ciudad'],
+      ['Wallhaven, Picsum, Bing', 'Pestaña Fondos o fondo diario', 'Categoría seleccionada'],
+      ['LRCLIB', 'Con música y letras sincronizadas activas', 'Título y artista de la canción'],
+      ['Google Calendar / Outlook / Todoist', 'Cada 30 min tras pegar tu enlace privado', 'Lectura del calendario'],
+      ['Google', 'Solo al elegir "Buscar en la web..."', 'Texto de búsqueda'],
     ],
-    filesTitle: 'Estructura portátil en carpeta local',
-    filesBody:
-      'La configuración y el estado viven junto al ejecutable para respaldar o revisar todo fácilmente.',
-    files: [
-      { name: 'config.toml', role: 'Estado del dock, pestañas activas, tema y calendario' },
-      { name: 'notes.json', role: 'Notas locales cifradas y recordatorios rápidos' },
-      { name: 'shelf.json', role: 'Estado de la bandeja temporal y elementos fijados' },
+    dataTitle: 'Tu carpeta local de datos',
+    dataPathNote:
+      'Guardada junto a pixelperch.exe (%LOCALAPPDATA%\\Programs\\PixelPerch\\data). Las copias de gestores de contraseñas y enlaces de calendario se cifran con tu cuenta de Windows.',
+    dataRows: [
+      { file: 'config.toml', detail: 'Ajustes, dock, pestañas activas y tema' },
+      { file: 'clipboard\\', detail: 'Hasta 200 elementos copiados (imágenes máx. 200 MB)' },
+      { file: 'notes.json & reminders.json', detail: 'Notas rápidas y recordatorios locales' },
+      { file: 'calendars.json', detail: 'Enlaces privados cifrados de tus calendarios' },
+      { file: 'shelf.json & screentime.json', detail: 'Referencias de bandeja y uso local de 14 días' },
     ],
   },
-  download: {
-    heading: 'Listo para Windows 11.',
-    subheading:
-      'Instálalo directamente desde Microsoft Store o descarga la versión independiente en GitHub.',
-    storeBtn: 'Obtener en Microsoft Store',
-    githubBtn: 'GitHub Releases',
-    shortcutsHeading: 'Interacciones esenciales',
-    shortcuts: [
-      { keys: 'Alt + Space', action: 'Abrir búsqueda global de apps, archivos y ajustes' },
-      { keys: 'Cursor en la píldora', action: 'Expandir las pestañas de la Dynamic Island' },
-      { keys: 'Arrastrar a la isla', action: 'Guardar archivos temporalmente en la bandeja' },
+  faq: {
+    heading: 'Preguntas frecuentes.',
+    subheading: 'Respuestas directas a las dudas más comunes sobre instalación y uso en Windows 11.',
+    items: [
+      {
+        q: '¿PixelPerch es gratuito y de código abierto?',
+        a: 'Sí. Es totalmente gratuito, sin anuncios ni versiones de pago, y su código Rust está publicado en GitHub bajo licencia MIT por Rover1218.',
+      },
+      {
+        q: 'Veo cada notificación dos veces en Windows 11. ¿Cómo lo soluciono?',
+        a: 'Windows sigue mostrando su propio banner. Ve a Configuración de Windows → Sistema → Notificaciones y desactiva "Mostrar banners de notificación".',
+      },
+      {
+        q: '¿Por qué no aparece una canción en la pestaña Música?',
+        a: 'El reproductor debe integrarse con los controles multimedia nativos de Windows. Navegadores, Spotify y la mayoría de reproductores funcionan automáticamente.',
+      },
+      {
+        q: '¿Afecta al rendimiento en juegos o molesta en vídeos a pantalla completa?',
+        a: 'No. Escrito en Rust nativo (~2 MB, 15–40 MB de RAM), se oculta automáticamente en juegos y vídeos a pantalla completa y se contrae en ventanas maximizadas.',
+      },
+      {
+        q: '¿Cómo desinstalar PixelPerch por completo?',
+        a: 'Abre Configuración de Windows → Aplicaciones → Aplicaciones instaladas → PixelPerch → Desinstalar. En la versión Setup puedes elegir si conservar o borrar tus datos.',
+      },
     ],
   },
   footer: {
-    license: 'Licencia MIT. Software libre y de código abierto.',
-    credit: 'Proyecto de Rover1218. Sitio de presentación por PixelPerch Labs.',
-    repoLink: 'Repositorio en GitHub',
-    releasesLink: 'Versiones',
+    license: 'PixelPerch es software de código abierto bajo Licencia MIT.',
+    disclaimer:
+      'Sitio multilingüe de presentación por PixelPerch Labs basado en Rover1218/PixelPerch. No afiliado a Microsoft ni Apple.',
+    repoLink: 'Repositorio GitHub',
+    releasesLink: 'Últimas versiones',
+    issuesLink: 'Reportar problema',
+    storeLink: 'Microsoft Store',
   },
 };

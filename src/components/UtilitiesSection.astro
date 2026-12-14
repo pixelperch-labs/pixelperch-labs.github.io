@@ -1,0 +1,85 @@
+---
+import type { TranslationContent } from '../i18n';
+
+interface Props {
+  t: TranslationContent;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="utilities" class="border-t border-white/10 py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="max-w-3xl">
+      <h2 class="text-3xl font-bold tracking-[-0.02em] text-[#F6F4FB] sm:text-4xl">
+        {t.utilities.heading}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-[#B4ACC7]">
+        {t.utilities.subheading}
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <!-- Offline File Converter Table -->
+      <div class="lg:col-span-7">
+        <h3 class="text-xl font-bold text-[#F6F4FB]">{t.utilities.converterTitle}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#B4ACC7]">{t.utilities.converterNote}</p>
+
+        <div class="mt-5 overflow-x-auto perch-surface rounded-2xl">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-white/10 text-[#B4ACC7]">
+                <th class="px-5 py-3.5 font-semibold">{t.utilities.converterFromHeader}</th>
+                <th class="px-5 py-3.5 font-semibold">{t.utilities.converterIntoHeader}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/8">
+              {
+                t.utilities.conversions.map((row) => (
+                  <tr>
+                    <td class="px-5 py-3 font-medium text-[#F6F4FB] whitespace-nowrap">{row.from}</td>
+                    <td class="px-5 py-3 text-[#B4ACC7]">{row.into}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Shortcuts & Natural Reminders -->
+      <div class="lg:col-span-5 space-y-10">
+        <div>
+          <h3 class="text-xl font-bold text-[#F6F4FB]">{t.utilities.keysTitle}</h3>
+          <ul class="mt-4 space-y-3">
+            {
+              t.utilities.keys.map((item) => (
+                <li class="perch-surface flex flex-col gap-1.5 rounded-xl px-4 py-3">
+                  <kbd class="w-fit rounded-md border border-[#24E5E5]/35 bg-[#120F1D] px-2.5 py-0.5 text-xs font-semibold text-[#24E5E5]">
+                    {item.key}
+                  </kbd>
+                  <span class="text-sm text-[#B4ACC7]">{item.action}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-bold text-[#F6F4FB]">{t.utilities.remindersTitle}</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-[#B4ACC7]">{t.utilities.remindersNote}</p>
+          <ul class="mt-4 space-y-2.5">
+            {
+              t.utilities.reminders.map((rem) => (
+                <li class="flex items-center justify-between gap-3 border-b border-white/10 pb-2.5 text-sm">
+                  <code class="font-medium text-[#F4A282]">{rem.input}</code>
+                  <span class="text-right text-[#B4ACC7]">{rem.output}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

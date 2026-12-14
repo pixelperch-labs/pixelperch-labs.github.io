@@ -9,55 +9,75 @@ interface Props {
 const { t } = Astro.props;
 ---
 
-<section id="download" class="border-t border-white/10 py-20 sm:py-28">
+<section id="install" class="border-t border-white/10 py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-6">
-    <div class="glass-panel rounded-3xl p-8 sm:p-12">
-      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-        <div class="lg:col-span-7">
-          <h2 class="text-3xl font-bold tracking-[-0.02em] text-[#F5F7FA] sm:text-4xl">
-            {t.download.heading}
-          </h2>
-          <p class="mt-4 max-w-xl text-base leading-relaxed text-[#94A3B8]">
-            {t.download.subheading}
-          </p>
-          <div class="mt-8 flex flex-wrap items-center gap-4">
+    <div class="max-w-3xl">
+      <h2 class="text-3xl font-bold tracking-[-0.02em] text-[#F6F4FB] sm:text-4xl">
+        {t.install.heading}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-[#B4ACC7]">
+        {t.install.subheading}
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Microsoft Store -->
+        <div class="perch-surface rounded-2xl p-6 sm:p-7">
+          <h3 class="text-xl font-bold text-[#F6F4FB]">{t.install.storeTitle}</h3>
+          <p class="mt-2.5 text-base leading-relaxed text-[#B4ACC7]">{t.install.storeBody}</p>
+          <div class="mt-5">
             <a
               href="https://apps.microsoft.com/detail/9P2959VB9726"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-xl bg-[#38BDF8] px-6 py-3 text-sm font-semibold text-[#0B0E14] transition-glass hover:bg-[#7DD3FC]"
+              class="inline-flex items-center gap-2 rounded-xl bg-[#24E5E5] px-5 py-2.5 text-sm font-bold text-[#0B0C10] transition-perch hover:bg-[#5CF0F0]"
             >
-              <Download class="h-4 w-4" />
-              <span>{t.download.storeBtn}</span>
-            </a>
-            <a
-              href="https://github.com/Rover1218/PixelPerch/releases"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-[#F5F7FA] transition-glass hover:border-white/30 hover:bg-white/10"
-            >
-              <span>{t.download.githubBtn}</span>
+              <span>{t.install.storeCta}</span>
               <ExternalLink class="h-4 w-4" />
             </a>
           </div>
         </div>
 
-        <div class="lg:col-span-5 border-t border-white/10 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-          <h3 class="text-sm font-semibold text-[#F5F7FA]">{t.download.shortcutsHeading}</h3>
-          <ul class="mt-4 space-y-3.5">
-            {
-              t.download.shortcuts.map((item) => (
-                <li class="flex items-start justify-between gap-4 text-sm">
-                  <kbd class="shrink-0 rounded-md border border-white/15 bg-[#0B0E14] px-2.5 py-1 text-xs font-medium text-[#38BDF8]">
-                    {item.keys}
-                  </kbd>
-                  <span class="text-right text-[#94A3B8]">{item.action}</span>
-                </li>
-              ))
-            }
-          </ul>
+        <!-- GitHub Setup.exe -->
+        <div class="perch-surface rounded-2xl p-6 sm:p-7">
+          <h3 class="text-xl font-bold text-[#F6F4FB]">{t.install.exeTitle}</h3>
+          <ol class="mt-4 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-[#B4ACC7]">
+            {t.install.exeSteps.map((step) => <li>{step}</li>)}
+          </ol>
+          <div class="mt-6">
+            <a
+              href="https://github.com/Rover1218/PixelPerch/releases/latest/download/PixelPerch-Setup.exe"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-[#F6F4FB] transition-perch hover:border-[#24E5E5]/50 hover:bg-white/10"
+            >
+              <Download class="h-4 w-4 text-[#24E5E5]" />
+              <span>{t.install.exeCta}</span>
+            </a>
+          </div>
+
+          <details class="mt-5 border-t border-white/10 pt-4 text-sm">
+            <summary class="cursor-pointer font-semibold text-[#F6F4FB] transition-perch hover:text-[#24E5E5]">
+              {t.install.permissionTitle}
+            </summary>
+            <p class="mt-2.5 leading-relaxed text-[#B4ACC7]">
+              {t.install.permissionBody}
+            </p>
+          </details>
         </div>
       </div>
+
+      <!-- Real Official Setup Screenshot -->
+      <figure class="lg:col-span-5 perch-notch overflow-hidden rounded-3xl p-4">
+        <img
+          src="/assets/pixelperch/setup.png"
+          alt={t.install.setupCaption}
+          class="w-full rounded-2xl"
+          loading="lazy"
+        />
+        <figcaption class="mt-3 px-1 text-sm text-[#B4ACC7]">
+          {t.install.setupCaption}
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>

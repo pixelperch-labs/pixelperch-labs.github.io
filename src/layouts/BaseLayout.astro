@@ -1,16 +1,52 @@
 ---
 import '../styles/global.css';
-import { LOCALES, getLocaleInfo, type Locale } from '../i18n';
+import { LOCALES, getLocaleInfo, type Locale, type TranslationContent } from '../i18n';
 
 interface Props {
   locale: Locale;
-  title: string;
-  description: string;
+  t: TranslationContent;
 }
 
-const { locale, title, description } = Astro.props;
+const { locale, t } = Astro.props;
 const currentLocale = getLocaleInfo(locale);
 const canonicalUrl = new URL(currentLocale.path, Astro.site).toString();
+const ogImageUrl = new URL('/assets/pixelperch/music.png', Astro.site).toString();
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'PixelPerch',
+  operatingSystem: 'Windows 11',
+  applicationCategory: 'UtilitiesApplication',
+  license: 'https://github.com/Rover1218/PixelPerch/blob/main/LICENSE',
+  softwareVersion: 'latest',
+  fileSize: '2MB',
+  url: canonicalUrl,
+  downloadUrl: 'https://github.com/Rover1218/PixelPerch/releases/latest/download/PixelPerch-Setup.exe',
+  sameAs: [
+    'https://github.com/Rover1218/PixelPerch',
+    'https://apps.microsoft.com/detail/9P2959VB9726',
+  ],
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description: t.meta.description,
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: t.faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
 ---
 
 <!doctype html>
@@ -18,9 +54,9 @@ const canonicalUrl = new URL(currentLocale.path, Astro.site).toString();
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link rel="icon" type="image/png" href="/assets/pixelperch/logo.png" />
     <link rel="canonical" href={canonicalUrl} />
 
     {
@@ -35,10 +71,17 @@ const canonicalUrl = new URL(currentLocale.path, Astro.site).toString();
     <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).toString()} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={new URL('/wallpaper-desktop.jpg', Astro.site).toString()} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(softwareSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,7 +90,7 @@ const canonicalUrl = new URL(currentLocale.path, Astro.site).toString();
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#0B0E14] text-[#F5F7FA] selection:bg-[#38BDF8]/30 selection:text-white">
+  <body class="bg-[#120F1D] text-[#F6F4FB]">
     <slot />
   </body>
 </html>

@@ -15,10 +15,12 @@ export const LOCALES: LocaleInfo[] = [
   { code: 'zh-tw', htmlLang: 'zh-TW', label: '繁體中文', path: '/zh-tw/' },
 ];
 
-export interface FeatureItem {
+export interface IslandTabItem {
   id: string;
+  label: string;
   title: string;
   description: string;
+  image: string;
   shortcut?: string;
 }
 
@@ -28,94 +30,86 @@ export interface TranslationContent {
     description: string;
   };
   nav: {
-    features: string;
+    island: string;
     dock: string;
+    tools: string;
+    install: string;
     privacy: string;
-    download: string;
+    faq: string;
     github: string;
     languageLabel: string;
   };
   hero: {
     headline: string;
     subheadline: string;
-    primaryCta: string;
+    downloadExe: string;
+    microsoftStore: string;
+    githubRepo: string;
+    filmCaption: string;
+    closedCaption: string;
+    pillars: { title: string; body: string }[];
   };
-  simulator: {
-    hint: string;
-    collapsedLabel: string;
-    dockToggleOn: string;
-    dockToggleOff: string;
-    tabs: {
-      music: string;
-      search: string;
-      shelf: string;
-      clipboard: string;
-      calendar: string;
-      controls: string;
-    };
-    music: {
-      track: string;
-      artist: string;
-      lyric: string;
-    };
-    search: {
-      placeholder: string;
-      recentLabel: string;
-      items: string[];
-    };
-    shelf: {
-      title: string;
-      hint: string;
-      files: { name: string; size: string }[];
-    };
-    clipboard: {
-      title: string;
-      pinned: string;
-      items: string[];
-    };
-    calendar: {
-      title: string;
-      inputPlaceholder: string;
-      events: { time: string; title: string; source: string }[];
-    };
-    controls: {
-      wifi: string;
-      bluetooth: string;
-      nightLight: string;
-      volume: string;
-      brightness: string;
-    };
-  };
-  modules: {
+  island: {
     heading: string;
     subheading: string;
-    items: FeatureItem[];
+    extrasNote: string;
+    tabs: IslandTabItem[];
   };
   dock: {
     heading: string;
     subheading: string;
-    points: { title: string; body: string }[];
+    caption: string;
+    features: string[];
+    recoveryNote: string;
+  };
+  utilities: {
+    heading: string;
+    subheading: string;
+    keysTitle: string;
+    keys: { key: string; action: string }[];
+    converterTitle: string;
+    converterNote: string;
+    converterFromHeader: string;
+    converterIntoHeader: string;
+    conversions: { from: string; into: string }[];
+    remindersTitle: string;
+    remindersNote: string;
+    reminders: { input: string; output: string }[];
+  };
+  install: {
+    heading: string;
+    subheading: string;
+    storeTitle: string;
+    storeBody: string;
+    storeCta: string;
+    exeTitle: string;
+    exeSteps: string[];
+    exeCta: string;
+    permissionTitle: string;
+    permissionBody: string;
+    setupCaption: string;
   };
   privacy: {
     heading: string;
     subheading: string;
-    metrics: { label: string; value: string; detail: string }[];
-    filesTitle: string;
-    filesBody: string;
-    files: { name: string; role: string }[];
+    onlineTitle: string;
+    onlineHeaders: [string, string, string];
+    onlineRows: [string, string, string][];
+    dataTitle: string;
+    dataPathNote: string;
+    dataRows: { file: string; detail: string }[];
   };
-  download: {
+  faq: {
     heading: string;
     subheading: string;
-    storeBtn: string;
-    githubBtn: string;
-    shortcutsHeading: string;
-    shortcuts: { keys: string; action: string }[];
+    items: { q: string; a: string }[];
   };
   footer: {
     license: string;
-    credit: string;
+    disclaimer: string;
     repoLink: string;
     releasesLink: string;
+    issuesLink: string;
+    storeLink: string;
   };
 }

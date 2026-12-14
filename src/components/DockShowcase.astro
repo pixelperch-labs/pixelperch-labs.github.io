@@ -1,5 +1,5 @@
 ---
-import { Layers, Palette, Maximize2 } from 'lucide-astro';
+import { Check } from 'lucide-astro';
 import type { TranslationContent } from '../i18n';
 
 interface Props {
@@ -11,33 +11,40 @@ const { t } = Astro.props;
 
 <section id="dock" class="border-t border-white/10 py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-6">
-    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-      <div class="lg:col-span-5">
-        <h2 class="text-3xl font-bold tracking-[-0.02em] text-[#F5F7FA] sm:text-4xl">
-          {t.dock.heading}
-        </h2>
-        <p class="mt-4 text-base leading-relaxed text-[#94A3B8]">
-          {t.dock.subheading}
-        </p>
-      </div>
-
-      <div class="lg:col-span-7 space-y-6">
-        {
-          t.dock.points.map((point, index) => (
-            <div class="glass-panel flex items-start gap-4 rounded-2xl p-6">
-              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#38BDF8]/12 text-[#38BDF8]">
-                {index === 0 && <Layers class="h-5 w-5" />}
-                {index === 1 && <Palette class="h-5 w-5" />}
-                {index === 2 && <Maximize2 class="h-5 w-5" />}
-              </div>
-              <div>
-                <h3 class="text-lg font-semibold text-[#F5F7FA]">{point.title}</h3>
-                <p class="mt-1.5 text-base leading-relaxed text-[#94A3B8]">{point.body}</p>
-              </div>
-            </div>
-          ))
-        }
-      </div>
+    <div class="max-w-3xl">
+      <h2 class="text-3xl font-bold tracking-[-0.02em] text-[#F6F4FB] sm:text-4xl">
+        {t.dock.heading}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-[#B4ACC7]">
+        {t.dock.subheading}
+      </p>
     </div>
+
+    <figure class="mt-10 perch-notch overflow-hidden rounded-3xl p-4 sm:p-6">
+      <img
+        src="/assets/pixelperch/dock.png"
+        alt={t.dock.caption}
+        class="w-full rounded-2xl"
+        loading="lazy"
+      />
+      <figcaption class="mt-4 text-sm text-[#B4ACC7]">
+        {t.dock.caption}
+      </figcaption>
+    </figure>
+
+    <div class="mt-10 grid grid-cols-1 gap-x-10 gap-y-4 md:grid-cols-2">
+      {
+        t.dock.features.map((feat) => (
+          <div class="flex items-start gap-3 py-1">
+            <Check class="mt-1 h-4 w-4 shrink-0 text-[#24E5E5]" />
+            <p class="text-base leading-relaxed text-[#F6F4FB]">{feat}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 border-t border-white/10 pt-6 text-sm leading-relaxed text-[#B4ACC7]">
+      {t.dock.recoveryNote}
+    </p>
   </div>
 </section>
